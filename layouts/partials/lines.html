@@ -1,0 +1,9 @@
+{{/* Decorative growth trajectories: many individual paths and one average. */}}
+<svg class="lines" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<g fill="none" stroke-linecap="round">
+{{ range $i := seq 0 25 }}
+{{ $a := add 545 (mod (mul $i 47) 90) }}{{ $b := add 525 (mod (mul $i 83) 110) }}{{ $e := add 20 (mod (mul $i 97) 600) }}
+<path d="M-20 {{ $a }}C260 {{ $a }} 420 {{ $b }} 680 {{ $b }}S1020 {{ $e }} 1220 {{ $e }}"/>
+{{ end }}
+<path class="mean" d="M-20 596C260 596 480 590 700 560S1040 230 1220 190"/>
+</g></svg>

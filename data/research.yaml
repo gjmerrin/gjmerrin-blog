@@ -1,0 +1,29 @@
+# The research areas on the home and Research pages. "topic" must match a topic in publications.json.
+- name: Bullying and bias‑based harassment
+  topic: Bullying and harassment
+  short: How school environments and peer networks shape who is harassed, who harasses, who witnesses it, and what follows for mental health.
+  long: >-
+    I examine how school environments and peer networks shape adolescent outcomes, with particular attention to bullying
+    and bias-based harassment. As Co-Investigator and lead methodologist on a multi-site study funded by the National
+    Institute of Justice (2021–2024), I worked with colleagues at Boston University to study the causes and consequences
+    of bias-based harassment across multiple levels of the social ecology. Our team continues to publish from this work.
+- name: Substance use and the transition to adulthood
+  topic: Substance use
+  short: How patterns of using more than one substance change as young people move through school, work, and relationships.
+  long: >-
+    I study longitudinal patterns of polysubstance use in adolescence and young adulthood. Using latent class analysis,
+    growth mixture modeling, and latent transition analysis, this work asks how shifting social roles, such as leaving
+    school, starting work, or beginning a romantic relationship, contribute to both risk and resilience.
+- name: Adverse childhood experiences
+  topic: Adversity and family
+  short: How distinct kinds of early adversity relate to peer relationships, bullying, mental health, and resilience.
+  long: >-
+    This work reviews two decades of research and adds new longitudinal studies to clarify how distinct adverse childhood
+    experiences relate to bullying, peer relationships, mental health, and resilience. Looking at specific profiles of
+    adversity, in addition to a cumulative score, can inform more precise trauma-informed and prevention-oriented practice.
+- name: School-based prevention
+  topic: Schools and prevention
+  short: Whether prevention programs work, for whom, and under what conditions.
+  long: >-
+    I use longitudinal models, social network methods, and randomized controlled trials to evaluate school-based
+    prevention programs, including Second Step, the WITS Programs, Boston vs. Bullies, and Sources of Strength.

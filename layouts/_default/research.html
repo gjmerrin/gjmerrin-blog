@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "title.html" (dict "page" . "text" "Prevention science asks what protects young people and what puts them at risk. I approach that question with data that follow the same people over time.") }}
+<section class="wrap band themes">
+  {{ $pubs := (site.GetPage "/publications").RelPermalink }}
+  {{ range site.Data.research }}<article><h2>{{ .name }}</h2><div><p>{{ .long }}</p><a class="more" href="{{ $pubs }}#{{ .topic | urlize }}">Articles on this topic</a></div></article>{{ end }}
+</section>
+{{ partial "catacode.html" . }}
+<section class="wrap band"><h2>Funded research</h2>{{ partial "grants.html" site.Data.grants }}</section>
+<section class="tint"><div class="wrap band"><h2>Program evaluation partners</h2>{{ partial "rows.html" site.Data.career.partners }}</div></section>
+{{ end }}

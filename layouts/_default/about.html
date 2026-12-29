@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ $c := site.Data.career }}
+{{ partial "title.html" (dict "page" . "text" "Prevention scientist, developmental methodologist, and director of the MAP Lab.") }}
+<section class="wrap band split bio">
+  <img src="{{ "img/gabriel-merrin.webp" | relURL }}" alt="Portrait of Gabriel Merrin" width="896" height="1200">
+  <div>{{ .Content }}<p><a class="btn dark" href="{{ site.Params.cv | relURL }}">Open the full CV (PDF)</a></p></div>
+</section>
+<section class="tint"><div class="wrap band">
+  <section class="year"><h2>Appointments</h2>{{ partial "rows.html" $c.appointments }}</section>
+  <section class="year"><h2>Education</h2>{{ partial "rows.html" $c.education }}</section>
+</div></section>
+<section class="wrap band">
+  <section class="year"><h2>Honors and awards</h2>{{ partial "rows.html" $c.awards }}</section>
+  <section class="year"><h2>Service and community</h2>{{ partial "rows.html" $c.service }}</section>
+  <section class="year"><h2>In the media</h2><dl class="rows">{{ range $c.media }}<div><dt>{{ index . 0 }}</dt><dd><strong><a href="{{ index . 3 }}">{{ index . 1 }}</a></strong><span>{{ index . 2 }}</span></dd></div>{{ end }}</dl></section>
+</section>
+{{ end }}

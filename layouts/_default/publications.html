@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{ $a := site.Data.publications.articles }}
+{{ $led := where $a "student" true }}
+{{ partial "title.html" (dict "page" . "text" (printf "%d peer-reviewed articles, %d of them led by students I mentor." (len $a) (len $led))) }}
+<section class="wrap band">
+  <form class="find" role="search">
+    <label for="q">Search by title, author, or journal</label>
+    <input id="q" type="search" autocomplete="off">
+    <fieldset id="topics"><legend>Topic</legend>
+      <button type="button" data-t="" aria-pressed="true">All</button>
+      {{ range (slice "Bullying and harassment" "Substance use" "Adversity and family" "Mental health and well-being" "Schools and prevention" "Methods and measurement") }}<button type="button" data-t="{{ . | urlize }}" aria-pressed="false">{{ . }}</button>
+      {{ end }}
+    </fieldset>
+    <label class="check"><input id="led" type="checkbox"> Student-led articles only</label>
+    <p id="count" aria-live="polite">Showing all {{ len $a }} articles</p>
+  </form>
+  <div id="list">
+  {{ $years := slice }}{{ range $a }}{{ if not (in $years .year) }}{{ $years = $years | append .year }}{{ end }}{{ end }}
+  {{ range $years }}{{ $y := . }}
+  <section class="year"><h2>{{ if eq . "in press" }}In press{{ else }}{{ . }}{{ end }}</h2><ul class="apa">
+    {{ range where $a "year" $y }}{{ $s := slice }}{{ range .topics }}{{ $s = $s | append (. | urlize) }}{{ end }}<li data-t="{{ delimit $s " " }}"{{ if .student }} data-led{{ end }}>{{ .html | safeHTML }}{{ with .url }} <a href="{{ . }}">{{ . }}</a>{{ end }}{{ if .student }} <em class="led">Student-led</em>{{ end }}</li>
+    {{ end }}
+  </ul></section>{{ end }}
+  </div>
+  <p id="none" hidden>No articles match. Try a shorter search or choose All.</p>
+</section>
+<section class="tint"><div class="wrap band">
+  {{ range (slice (slice "Book chapters and encyclopedia entries" "chapters") (slice "Research briefs and reports" "briefs") (slice "Software" "software")) }}
+  <section class="year"><h2>{{ index . 0 }}</h2><ul class="apa">{{ range index site.Data.publications (index . 1) }}<li>{{ .html | safeHTML }}{{ with .url }} <a href="{{ . }}">{{ . }}</a>{{ end }}</li>{{ end }}</ul></section>{{ end }}
+</div></section>
+<script src="{{ "js/publications.js" | relURL }}"></script>
+{{ end }}

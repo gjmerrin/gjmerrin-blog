@@ -1,0 +1,8 @@
+# Keep links to the old site working
+/publication/*  /publications/  301
+/publication_types/*  /publications/  301
+/authors/*      /about/         301
+/tags/*         /publications/  301
+/categories/*   /publications/  301
+/post/*         /               301
+/home/*         /               301
