@@ -1,0 +1,42 @@
+{{ define "main" }}
+<section class="hero">
+  {{ partial "lines.html" . }}
+  <div class="wrap">
+    <div class="intro">
+      <h1>Gabriel J. Merrin, Ph.D.</h1>
+      <p class="role">Associate Professor and Zeta Psi Endowed Faculty Fellow<br>Human Development and Family Science, Syracuse University</p>
+      <p class="lede">I study how families, peers, schools, and communities shape risk and resilience in adolescence, and I develop quantitative methods for following that development over time.</p>
+      <p class="btns"><a class="btn" href="{{ (site.GetPage "/publications").RelPermalink }}">Read the publications</a><a class="btn ghost" href="{{ (site.GetPage "/lab").RelPermalink }}">Visit the MAP Lab</a></p>
+    </div>
+  </div>
+  <img class="face" src="{{ "img/gabriel-merrin.webp" | relURL }}" alt="Portrait of Gabriel Merrin" width="896" height="1200">
+</section>
+
+<section class="wrap band">
+  <h2>What I study</h2>
+  <div class="areas">
+    {{ $pubs := (site.GetPage "/publications").RelPermalink }}
+    {{ range site.Data.research }}{{ $t := .topic }}{{ $n := 0 }}{{ range site.Data.publications.articles }}{{ if in .topics $t }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    <article><h3>{{ .name }}</h3><p>{{ .short }}</p><a href="{{ $pubs }}#{{ .topic | urlize }}">{{ $n }} articles</a></article>
+    {{ end }}
+  </div>
+  <p><a class="more" href="{{ (site.GetPage "/research").RelPermalink }}">More about the research</a></p>
+</section>
+
+<section class="tint"><div class="wrap band">
+  <h2>Recent publications</h2>
+  <ol class="recent">
+    {{ range first 6 (where site.Data.publications.articles "year" "ne" "in press") }}
+    <li><a href="{{ .url }}">{{ .title }}</a><span><i>{{ .journal }}</i>, {{ .year }}</span></li>
+    {{ end }}
+  </ol>
+  <p><a class="more" href="{{ $pubs }}">All {{ len site.Data.publications.articles }} articles</a></p>
+</div></section>
+
+{{ partial "catacode.html" . }}
+
+<section class="wrap band">
+  <h2>Current funding</h2>
+  {{ partial "grants.html" (where site.Data.grants "current" true) }}
+</section>
+{{ end }}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}Gabriel J. Merrin | Syracuse University{{ else }}{{ .Title }} | Gabriel J. Merrin{{ end }}</title>
+{{ $d := .Description | default site.Params.description }}
+<meta name="description" content="{{ $d }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ if .IsHome }}Gabriel J. Merrin{{ else }}{{ .Title }} | Gabriel J. Merrin{{ end }}">
+<meta property="og:description" content="{{ $d }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "img/gabriel-merrin.jpg" | absURL }}">
+<link rel="icon" href="{{ "img/favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+{{ if .IsHome }}<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Person" "name" "Gabriel J. Merrin" "jobTitle" "Associate Professor" "email" site.Params.email "url" site.BaseURL "affiliation" (dict "@type" "CollegeOrUniversity" "name" "Syracuse University") "sameAs" (slice site.Params.scholar site.Params.github site.Params.faculty) | jsonify | safeJS }}</script>{{ end }}
+</head>
+<body{{ if .IsHome }} class="home"{{ end }}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">Gabriel J. Merrin</a>
+    <nav aria-label="Main">
+      {{ $here := .RelPermalink }}
+      {{ range site.Menus.main }}{{ $u := .URL }}{{ with site.GetPage (strings.TrimSuffix "/" .URL) }}{{ $u = .RelPermalink }}{{ end }}<a href="{{ $u }}"{{ if eq $u $here }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}<a class="cv" href="{{ site.Params.cv | relURL }}">CV</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h2>Get in touch</h2>
+      <p>I welcome messages from prospective students, schools, community organizations, and research collaborators.</p>
+      <p class="mail"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    </div>
+    <address>
+      Department of Human Development and Family Science<br>
+      144 White Hall, Syracuse University<br>
+      Syracuse, New York 13244
+    </address>
+    <ul>
+      <li><a href="{{ site.Params.calendar }}">Schedule a meeting</a></li>
+      <li><a href="{{ site.Params.scholar }}">Google Scholar</a></li>
+      <li><a href="{{ site.Params.github }}">GitHub</a></li>
+      <li><a href="{{ site.Params.faculty }}">Syracuse faculty page</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

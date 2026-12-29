@@ -1,69 +1,38 @@
-# Modern Academic Website Configuration for Gabriel J. Merrin
-# Updated for Syracuse University branding and modern design
-# This file is formatted using TOML syntax - learn more at https://learnxinyminutes.com/docs/toml/
-# Each configuration section is defined by a name in square brackets (e.g. `[outputs]`).
+baseURL = "https://gabrieljmerrin.rbind.io/"
+languageCode = "en-us"
+title = "Gabriel J. Merrin"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
 
-# Title of your site
-title = "Dr. Gabriel J. Merrin | Syracuse University"
+[params]
+  description = "Gabriel J. Merrin is a prevention scientist and developmental methodologist at Syracuse University. He studies adolescent risk and resilience and directs the MAP Lab."
+  email = "gjmerrin@syr.edu"
+  scholar = "https://scholar.google.ca/citations?user=BKiMGCkAAAAJ&hl=en"
+  github = "https://github.com/gjmerrin"
+  faculty = "https://artsandsciences.syracuse.edu/people/faculty/joey-merrin/"
+  calendar = "https://calendly.com/gabriel-merrin"
+  cv = "/files/cv.pdf"
 
-# The URL of your site.
-# End your URL with a `/` trailing slash, e.g. `https://example.com/`.
-baseurl = "https://gabrieljmerrin.rbind.io/"
+[markup.goldmark.renderer]
+  unsafe = true
 
-# Enter a copyright notice to display in the site footer.
-# To display a copyright symbol, type `&copy;`. For current year, type `{year}`.
-copyright = "&copy; {year}"
-
-# Enable analytics by entering your Google Analytics tracking ID
-googleAnalytics = "UA-146514202-1"
-
-# Enable comments by entering your Disqus shortname
-disqusShortname = ""
-
-############################
-## Advanced options below ##
-############################
-
-# Name of Academic theme folder in `themes/`.
-theme = "hugo-academic"
-
-# Get last modified date for content from Git?
-enableGitInfo = false
-
-# Default language to use (if you setup multilingual support)
-defaultContentLanguage = "en"
-hasCJKLanguage = false  # Set `true` for Chinese/Japanese/Korean languages.
-defaultContentLanguageInSubdir = false
-removePathAccents = true  # Workaround for https://github.com/gohugoio/hugo/issues/5687
-
-paginate = 10  # Number of items per page in paginated lists.
-enableEmoji = true
-footnotereturnlinkcontents = "<sup>^</sup>"
-ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$"]
-
-[permalinks]
-    post = "/:year/:month/:day/:slug/"
-
-[outputs]
-  home = [ "HTML", "RSS", "JSON" ]
-  section = [ "HTML", "RSS" ]
-
-# Configure BlackFriday Markdown rendering.
-#   See: https://gohugo.io/getting-started/configuration/#configure-blackfriday
-[blackfriday]
-  hrefTargetBlank = true  # `true` opens external links in a new tab. See https://github.com/gohugoio/hugo/issues/2424
-	angledQuotes = false
-	latexDashes = true
-  extensions = ["backslashLineBreak"]
-
-[imaging]
-  resampleFilter = "lanczos"
-  quality = 90
-  anchor = "smart"  # Anchor for cropping. Options include Smart and Center.
-
-# Taxonomies.
-[taxonomies]
-  tag = "tags"
-  category = "categories"
-  publication_type = "publication_types"
-  author = "authors"
+[[menu.main]]
+  name = "Research"
+  url = "/research/"
+  weight = 1
+[[menu.main]]
+  name = "Publications"
+  url = "/publications/"
+  weight = 2
+[[menu.main]]
+  name = "MAP Lab"
+  url = "/lab/"
+  weight = 3
+[[menu.main]]
+  name = "Teaching"
+  url = "/teaching/"
+  weight = 4
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 5

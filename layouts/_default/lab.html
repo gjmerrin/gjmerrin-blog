@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{ $led := where site.Data.publications.articles "student" true }}
+{{ partial "title.html" (dict "page" . "text" "The Methodology, Adolescent Development, and Prevention Lab at Syracuse University studies how young people develop and puts quantitative methods to work for prevention.") }}
+<section class="wrap band split lab">
+  <img src="{{ "img/map-lab.webp" | relURL }}" alt="MAP Lab logo" width="640" height="640">
+  <div>
+    <h2>What we do</h2>
+    <p>We examine how individual, peer, family, school, and community contexts interact to shape development in adolescence and during the transition to young adulthood. We pay particular attention to equity and to outcomes for marginalized youth, and we aim to turn what we learn into prevention strategies that schools and families can use.</p>
+    <p>Dr. Gabriel "Joey" Merrin directs the lab, which is housed in the Department of Human Development and Family Science in the College of Arts and Sciences.</p>
+  </div>
+</section>
+<section class="tint"><div class="wrap band">
+  <h2>How we work</h2>
+  <div class="areas">
+    <article><h3>Longitudinal modeling</h3><p>Growth curve models, survival analysis, and structural equation models that separate change within a person from differences between people.</p></article>
+    <article><h3>Mixture modeling</h3><p>Latent class analysis, growth mixture modeling, and latent transition analysis to find groups of youth who share a pattern.</p></article>
+    <article><h3>Social network analysis</h3><p>Models of friendship and peer networks, and of how behavior and relationships influence each other.</p></article>
+    <article><h3>Reproducible, community-engaged research</h3><p>Shared workflows in R with version control, and participatory work with schools and community partners.</p></article>
+  </div>
+</div></section>
+<section class="wrap band"><h2>Current projects</h2>{{ partial "grants.html" (where site.Data.grants "current" true) }}
+<p>We also continue to analyze and publish from the National Institute of Justice study of bias-based harassment in schools (2021–2024).</p></section>
+<section class="join"><div class="wrap split">
+  <div class="big"><strong>{{ len $led }}</strong><span>peer-reviewed articles led by mentored students</span></div>
+  <div><h2>Work with us</h2>
+  <p>Undergraduate and graduate students in the lab train in longitudinal quantitative methods, prevention science, and reproducible research. We also welcome schools, community organizations, and researchers who would like to collaborate.</p>
+  <p><a class="btn dark" href="mailto:{{ site.Params.email }}">Email {{ site.Params.email }}</a></p></div>
+</div></section>
+{{ end }}

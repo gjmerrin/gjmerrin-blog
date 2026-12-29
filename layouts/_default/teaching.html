@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ partial "title.html" (dict "page" . "text" "I teach courses on child and adolescent development, risk and resilience, and quantitative methods.") }}
+<section class="wrap band">
+  {{ range site.Data.teaching }}<section class="year"><h2>{{ .school }}<small>{{ .years }}</small></h2><ul class="courses">{{ range .courses }}<li><span>{{ index . 0 }}</span>{{ index . 1 }}</li>{{ end }}</ul></section>{{ end }}
+</section>
+<section class="tint"><div class="wrap band">
+  <section class="year"><h2>Mentoring</h2><div>
+    <p>Students in the MAP Lab lead their own studies, from the research question through publication. {{ len (where site.Data.publications.articles "student" true) }} of my peer-reviewed articles were led by students I mentor.</p>
+    <p>I have also served on seven doctoral dissertation committees and eight master's thesis committees at Syracuse University and Texas Tech University.</p>
+    <p><a class="more" href="{{ (site.GetPage "/lab").RelPermalink }}">Training in the MAP Lab</a></p></div></section>
+  <section class="year"><h2>Recognition</h2><ul class="courses">
+    <li><span>2024</span>Excellence in Graduate Education Faculty Recognition Award, Syracuse University</li>
+    <li><span>2015–2016</span>Outstanding Teaching Award for Teaching Assistants, University of Illinois Urbana–Champaign</li>
+    <li><span>2012–2017</span>Teachers Ranked as Excellent (seven semesters), University of Illinois Urbana–Champaign</li></ul></section>
+</div></section>
+{{ end }}
